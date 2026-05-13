@@ -1,4 +1,6 @@
 import importlib
+
+import mercurial.commands as _commands
 from dulwich.object_store import PackBasedObjectStore
 
 
@@ -59,3 +61,16 @@ def wrap_first_available_function(eh, function_refs):
     else:
         msg = f"could not find any of the functions in {function_refs}"
         raise ValueError(msg)
+
+
+if hasattr(_commands, "_init"):
+    # hg >= 7.2
+    #
+    # Mercurial 7.2 introduced a new module initialization system that has
+    # init() functions in many modules. The function in mercurial.commands
+    # originally called init() before Mercurial 7.2 was renamed to _init().
+    from mercurial.commands import _init as commands_init
+else:
+    from mercurial.commands import init as commands_init
+
+    assert commands_init  # silence pyflakes
