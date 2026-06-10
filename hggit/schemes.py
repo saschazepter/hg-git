@@ -105,18 +105,19 @@ class RepoFactory:
         return fn(ui, path, *args, **kwargs)
 
 
-@compat.wrap_first_available_function(
-    eh,
-    [
-        'mercurial.cmd_impls.clone:default_dest',  # hg >= 7.2
-        'mercurial.hg:defaultdest',
-    ],
-)
-def default_dest(orig, source):
-    if source.endswith(b'.git'):
-        return orig(source[:-4])
-
-    return orig(source)
+# This function was not tested? I removed it with no consequences
+# @compat.wrap_first_available_function(
+#     eh,
+#     [
+#         'mercurial.cmd_impls.clone:default_dest',  # hg >= 7.2
+#         'mercurial.hg:defaultdest',
+#     ],
+# )
+# def default_dest(orig, source):
+#     if source.endswith(b'.git'):
+#         return orig(source[:-4])
+#
+#     return orig(source)
 
 
 @compat.wrap_first_available_function(
