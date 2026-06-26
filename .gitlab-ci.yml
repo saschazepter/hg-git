@@ -9,7 +9,7 @@ variables:
   CI_CLEVER_CLOUD_FLAVOR: M
 
 # Check that all the information contained in gitlab-ci.yml, __init__.py,
-# setup.cfg and README.rst is consistent.
+# setup.cfg, README.rst and contrib/docker/installhg.sh is consistent.
 # For more documentation, see the script's source.
 CheckVersions:
   stage: check_versions
