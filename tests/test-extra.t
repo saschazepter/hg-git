@@ -158,7 +158,7 @@ lets you do that, though.
   >>> c.parents = [b'$commit_sha']
   >>> c.tree = b'$tree_sha'
   >>> c.message = b'extra commit\n'
-  >>> c.extra.extend([(b'zzz:zzz', b'data:zzz'), (b'aaa:aaa', b'data:aaa'),
+  >>> c._extra.extend([(b'zzz:zzz', b'data:zzz'), (b'aaa:aaa', b'data:aaa'),
   ...                 (b'HG:extra', b'hgaaa:dataaaa'),
   ...                 (b'HG:extra', b'hgzzz:datazzz')])
   >>> repo.object_store.add_object(c)
