@@ -5,7 +5,6 @@ from mercurial import (
     error,
     exchange,
     exthelper,
-    hg,
     pycompat,
     wireprotov1peer,
 )
@@ -142,7 +141,13 @@ def islocal(path):
 
 
 # defend against tracebacks if we specify -r in 'hg pull'
-@eh.wrapfunction(hg, 'addbranchrevs')
+@compat.wrap_first_available_function(
+    eh,
+    [
+        'mercurial.utils.urlutil:add_branch_revs',  # hg >= 7.2
+        'mercurial.hg:addbranchrevs',
+    ],
+)
 def safebranchrevs(orig, lrepo, otherrepo, branches, revs, **kwargs):
     revs, co = orig(lrepo, otherrepo, branches, revs, **kwargs)
     if isinstance(otherrepo, gitrepo):
