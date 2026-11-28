@@ -16,8 +16,14 @@ BUNDLEPART_MAP = b'exp-hg-git-map'
 BUNDLEPART_TAGS = b'exp-hg-git-tags'
 
 
-@eh.wrapfunction(bundle2, 'getrepocaps')
-def getrepocaps(orig, repo, **kwargs):
+@compat.wrap_first_available_function(
+    eh,
+    [
+        'mercurial.exchanges.bundle_caps:get_repo_caps',  # hg >= 7.2
+        'mercurial.bundle2:getrepocaps',
+    ],
+)
+def get_repo_caps(orig, repo, **kwargs):
     caps = orig(repo, **kwargs)
 
     if repo.ui.configbool(b'experimental', b'hg-git-serve'):
