@@ -84,7 +84,9 @@ corrupt git repository
   abort: git repository is corrupt!
   [255]
   $ hg gverify
-  abort: git equivalent 6dff77b710b6f0961ac0b6d91d85902195133d74 for rev 5c2eb98af3e2 is not a commit!
+  abort: git equivalent 6dff77b710b6f0961ac0b6d91d85902195133d74 for rev 5c2eb98af3e2 is not a commit! (no-dulwich127 !)
+  abort: git equivalent 6dff77b710b6f0961ac0b6d91d85902195133d74 for rev 5c2eb98af3e2 is corrupt! (dulwich127 !)
+  (re-run with --traceback for details) (dulwich127 !)
   [255]
   $ chmod +w .hg/git/objects/6d/ff77b710b6f0961ac0b6d91d85902195133d74
   $ echo 42 > .hg/git/objects/6d/ff77b710b6f0961ac0b6d91d85902195133d74
