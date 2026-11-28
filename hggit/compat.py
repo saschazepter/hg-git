@@ -1,3 +1,4 @@
+import importlib
 from dulwich.object_store import PackBasedObjectStore
 
 
@@ -36,3 +37,25 @@ except ImportError:
     from mercurial.interfaces.repository import peer as Peer
 
     assert Peer  # silence pyflakes
+
+
+def wrap_first_available_function(eh, function_refs):
+    """Apply eh.wrapfunction() to first available function in list.
+
+    Parameter function_refs takes a list of strings of form
+    "module_name:function_name".
+    """
+    for function_ref in function_refs:
+        module_name, function_name = function_ref.split(':')
+        try:
+            module = importlib.import_module(module_name)
+        except ImportError:
+            continue
+        try:
+            getattr(module, function_name)
+        except AttributeError:
+            continue
+        return eh.wrapfunction(module, function_name)
+    else:
+        msg = f"could not find any of the functions in {function_refs}"
+        raise ValueError(msg)
