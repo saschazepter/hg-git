@@ -397,11 +397,19 @@ class GitHandler(object):
 
         oldheads = self.repo.changelog.heads()
 
-        if result.refs:
+        # Since Dulwich commit 026eb5ebd1fce029f459d7a7c511cc6260ce4f1a
+        # (released first in Dulwich version 1.1.0), result.refs can have None
+        # as values. Our code can't handle that, so we filter them.
+        refs = {
+            ref_name: sha
+            for ref_name, sha in result.refs.items()
+            if sha is not None
+        }
+        if refs:
             imported = self.import_git_objects(
                 b'pull',
                 remote_names,
-                result.refs,
+                refs,
                 heads=heads,
             )
         else:
