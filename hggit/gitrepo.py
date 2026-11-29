@@ -203,7 +203,11 @@ def exchangepull(
 ):
     if isinstance(remote, gitrepo):
         pullop = exchange.pulloperation(
-            repo, remote, heads, force, bookmarks=bookmarks
+            repo,
+            remote,
+            heads=heads,
+            force=force,
+            bookmarks=bookmarks,
         )
         pullop.trmanager = exchange.transactionmanager(
             repo, b'pull', remote.url()
