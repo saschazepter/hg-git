@@ -1,4 +1,4 @@
-import distutils.version
+import setuptools._distutils.version as distutils_version
 import os
 import re
 import socket
@@ -1157,7 +1157,7 @@ def has_black():
         version = black.__version__
     except ImportError:
         version = None
-    sv = distutils.version.StrictVersion
+    sv = distutils_version.StrictVersion
     return version and sv(version) >= sv('22.3')
 
 
@@ -1165,7 +1165,7 @@ def has_black():
 def has_pytype():
     pytypecmd = 'pytype --version'
     version = matchoutput(pytypecmd, b'[0-9a-b.]+')
-    sv = distutils.version.StrictVersion
+    sv = distutils_version.StrictVersion
     return version and sv(_bytes2sys(version.group(0))) >= sv('2019.10.17')
 
 
