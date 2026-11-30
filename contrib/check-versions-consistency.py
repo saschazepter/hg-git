@@ -27,8 +27,9 @@
 # - reads the `minimumhgversion` and `testedwith` attributes in `__init__.py`,
 #   and ensures that they report the same information extracted from
 #   `.gitlab-ci.yml`;
-# - extracts the (python, dulwich) versions constraints from `setup.cfg` and
-#   checks that they are compatible with the range of versions used in the CI;
+# - extracts the (python, dulwich, mercurial) versions constraints from
+#   `setup.cfg` and checks that they are compatible with the range of versions
+#   used in the CI;
 # - checks that `README.rst` reports as minimum required versions the same
 #   versions that are concretely used in the CI;
 # - verifies that the version specifier used for dulwich in installhg.sh is the
@@ -221,9 +222,15 @@ class SetupCfgSpecifiers:
             )
             raise SetupCfgError(msg)
         self.dulwich = install_requires["dulwich"]
+        if "mercurial" not in install_requires:
+            msg = (
+                f"Unable to extract a SpecifierSet for mercurial from {self.path}"
+            )
+            raise SetupCfgError(msg)
+        self.hg = install_requires["mercurial"]  # we will call this hg for consistency with the other files
 
     def __str__(self) -> str:
-        return f"python: '{self.python}', dulwich: '{self.dulwich}'"
+        return f"python: '{self.python}', dulwich: '{self.dulwich}', mercurial: '{self.hg}'"
 
     def __getitem__(self, item: ComponentPythonDulwich) -> SpecifierSet:
         return getattr(self, item)
@@ -266,11 +273,11 @@ class InstallhgSpecifiers:
 
 
 def check_ci_versions_contained_in_setup_cfg_versions(
-    component_name: ComponentPythonDulwich,
+    component_name: ComponentHgPythonDulwich,
     gitlab_ci: GitlabCiVersions,
     setup_cfg_specifiers: SetupCfgSpecifiers,
 ) -> int:
-    """Check that each version of the given component (currently, python or
+    """Check that each version of the given component (python, mercurial or
     dulwich) tested in ci (.gitlab_ci.yml) satisfies the corresponding version
     specifier in setup.cfg.
     """
@@ -407,6 +414,11 @@ def main(argv: list[str]) -> int:  # noqa: ARG001
     )
     error_count += check_ci_versions_contained_in_setup_cfg_versions(
         "dulwich",
+        ci_versions,
+        setup_cfg_specs,
+    )
+    error_count += check_ci_versions_contained_in_setup_cfg_versions(
+        "hg",
         ci_versions,
         setup_cfg_specs,
     )
