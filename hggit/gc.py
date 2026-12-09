@@ -14,7 +14,7 @@ from . import compat
 class Worker(threading.Thread):
     """Worker thread that we can stop.
 
-    Deliberately not a deamon thread so that we avoid leaking threads
+    Deliberately not a daemon thread so that we avoid leaking threads
     for long-running processes such as TortoiseHg.
 
     """

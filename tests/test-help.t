@@ -230,7 +230,7 @@ Load commonly used test logic
         part. For example, many Git servers will reject a push for security
         reasons if it contains a nested Git repository. Similarly, Mercurial
         cannot checkout commits with a nested repository, and it cannot even
-        store paths containing an embedded newline or carrage return character.
+        store paths containing an embedded newline or carriage return character.
   
         The default is to issue a warning and skip these paths. You can change
         this by setting "hggit.invalidpaths" in ".hgrc":
