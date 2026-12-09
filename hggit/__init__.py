@@ -104,7 +104,7 @@ Creating Git tags
 
 You can create a lightweight Git tag using using :hg:`tag --git`.
 Please note that this requires an explicit -r/--rev, and does not
-support any of the other flags for :hg:`hg tag`.
+support any of the other flags for :hg:`tag`.
 
 Support for Git tags is somewhat minimal. The Git documentation
 heavily discourages changing tags once pushed, and suggests that users
